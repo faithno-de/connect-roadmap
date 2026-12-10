@@ -11,7 +11,9 @@
                 color: #193f3a;
                 background: #faf8f2;
             }
-            * { box-sizing: border-box; }
+            * {
+                box-sizing: border-box;
+            }
             body {
                 max-width: 56rem;
                 margin: auto;
@@ -23,41 +25,119 @@
             }
             h1 {
                 margin: 0;
-                font: 500 clamp(2.4rem, 7vw, 4.25rem)/1.08 Georgia, serif;
+                font:
+                    500 clamp(2.4rem, 7vw, 4.25rem)/1.08 Georgia,
+                    serif;
                 letter-spacing: -0.035em;
             }
-            header p { margin: .75rem 0 0; }
-            header p, small, .count { color: #485e56; }
-            details { border-top: 1px solid #bac7bd; }
-            details:last-child { border-bottom: 1px solid #bac7bd; }
+            header p {
+                margin: 0.75rem 0 0;
+            }
+            header p,
+            small,
+            .count {
+                color: #485e56;
+            }
+            .timeline {
+                margin-left: 0.5rem;
+                padding-left: 1.5rem;
+                border-left: 2px solid #bac7bd;
+            }
+            .timeline summary {
+                position: relative;
+            }
+            .timeline summary::before {
+                content: '';
+                position: absolute;
+                left: calc(-1.5rem - 1px);
+                top: 50%;
+                width: 0.75rem;
+                height: 0.75rem;
+                box-sizing: border-box;
+                border: 2px solid #195449;
+                border-radius: 50%;
+                background: #faf8f2;
+                transform: translate(-50%, -50%);
+            }
+            .timeline details:first-child summary::before {
+                background: #195449;
+            }
+            .released {
+                margin-top: 3rem;
+            }
+            .released h2 {
+                margin-bottom: 1rem;
+            }
+            .empty {
+                color: #485e56;
+                padding-inline: 0.5rem;
+            }
+            details {
+                border-top: 1px solid #bac7bd;
+            }
+            details:last-child {
+                border-bottom: 1px solid #bac7bd;
+            }
             summary {
                 display: grid;
-                grid-template-columns: 1fr auto .65rem;
+                grid-template-columns: 1fr auto 0.65rem;
                 align-items: center;
-                gap: clamp(.65rem, 3vw, 1.5rem);
-                padding: 1.1rem .5rem;
+                gap: clamp(0.65rem, 3vw, 1.5rem);
+                padding: 1.1rem 0.5rem;
                 cursor: pointer;
                 list-style: none;
             }
-            summary::-webkit-details-marker { display: none; }
+            summary::-webkit-details-marker {
+                display: none;
+            }
             summary::after {
-                content: "";
-                width: .45rem;
-                height: .45rem;
+                content: '';
+                width: 0.45rem;
+                height: 0.45rem;
                 border: solid currentColor;
                 border-width: 0 2px 2px 0;
                 transform: rotate(45deg);
             }
-            details[open] > summary::after { transform: rotate(225deg); }
-            summary:hover { background: #edf1e9; }
-            summary:focus-visible { outline: 3px solid #a3451b; outline-offset: -3px; }
-            h2 { margin: 0; font-size: clamp(1.05rem, 3vw, 1.35rem); }
-            .count { font-size: .875rem; font-variant-numeric: tabular-nums; }
-            ul { list-style: none; margin: 0 0 1rem; padding: 0 clamp(.5rem, 3vw, 1.75rem); background: #fffefa; }
-            li { padding-block: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
-            li + li { border-top: 1px solid #dde4db; }
-            small { display: block; margin-top: .25rem; font-size: .875rem; }
-            .modules { font-weight: 600; }
+            details[open] > summary::after {
+                transform: rotate(225deg);
+            }
+            summary:hover {
+                background: #edf1e9;
+            }
+            summary:focus-visible {
+                outline: 3px solid #a3451b;
+                outline-offset: -3px;
+            }
+            h2 {
+                margin: 0;
+                font-size: clamp(1.05rem, 3vw, 1.35rem);
+            }
+            .count {
+                font-size: 0.875rem;
+                font-variant-numeric: tabular-nums;
+            }
+            ul {
+                list-style: none;
+                margin: 0 0 1rem;
+                padding: 0 clamp(0.5rem, 3vw, 1.75rem);
+                background: #fffefa;
+            }
+            li {
+                padding-block: 0.9rem;
+                line-height: 1.5;
+                overflow-wrap: anywhere;
+            }
+            li + li {
+                border-top: 1px solid #dde4db;
+            }
+            small {
+                display: block;
+                margin-top: 0.25rem;
+                font-size: 0.875rem;
+            }
+            .modules {
+                font-weight: 600;
+            }
         </style>
     </head>
     <body>
@@ -66,10 +146,7 @@
                 <h1>CONNECT Roadmap</h1>
                 <p>Planungsstand vom 10.12.2026</p>
             </header>
-            <details><summary><h2>In Arbeit</h2><span class="count">6 Vorhaben</span></summary><ul><li>Besucherinnen und Besucher können auf einer Gemeindewebsite nach veröffentlichten Seiten suchen.<small><span class="modules">Redaktion</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Die Redaktion kann bisherige Website-Adressen nach einem Seitenumzug weiterverwenden.<small><span class="modules">Redaktion</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Die Redaktion kann festlegen, wann ein Beitrag auf der Website erscheint.<small><span class="modules">Redaktion</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Die Sitzungsleitung kann am Tagesordnungspunkt sehen, wie weit die zugehörige Teamaufgabe ist.<small><span class="modules">Aufgaben, Sitzungen</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Mitglieder können auch ältere ungelesene Hinweise direkt aus ihrem Nachrichteneingang aufrufen.<small><span class="modules">CONNECT-Kern</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Teams können wiederkehrende Einzelaufgaben mit Checklisten aus einer Vorlage anlegen.<small><span class="modules">Aufgaben</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li></ul></details>
-<details><summary><h2>Zur Freigabe</h2><span class="count">5 Vorhaben</span></summary><ul><li>Das Gemeindebüro kann eine Datenauskunft für Personen ohne CONNECT-Konto vorbereiten.<small><span class="modules">CONNECT-Kern</span> · Erledigt am 10.12.2026</small></li><li>Die Redaktion kann ungespeicherte Eingaben im Seiteneditor behalten oder beim Verlassen bewusst verwerfen.<small><span class="modules">Redaktion</span> · Erledigt am 10.12.2026</small></li><li>Für die geplante Angebotssuche ist festgelegt, wie Besucher passende Angebote finden und wie Ansprechpersonen einzelne Kontaktangaben je Website freigeben und widerrufen können.<small><span class="modules">Redaktion</span> · Erledigt am 10.12.2026</small></li><li>Teammitglieder können nach einer abgewiesenen Aufgabenaktion direkt den aktuellen Stand öffnen.<small><span class="modules">Aufgaben</span> · Erledigt am 10.12.2026</small></li><li>Teams können ein Projektboard mit Aufgaben und Checklisten als Ausgangspunkt für die nächste Veranstaltung kopieren.<small><span class="modules">Aufgaben</span> · Erledigt am 10.12.2026</small></li></ul></details>
-<details><summary><h2>Für später vorgemerkt</h2><span class="count">2 Vorhaben</span></summary><ul><li>Raumverantwortliche können Anfragen von Gemeindeteams und externen Gruppen gemeinsam prüfen, Terminüberschneidungen erkennen und einen Raum verbindlich zusagen.<small><span class="modules">Ressourcen</span></small></li><li>Teams mit einem Jahresbudget sehen, welche Auslagen sie bereits eingereicht haben und wie viel Geld ihnen noch zur Verfügung steht.<small><span class="modules">Finanzen</span></small></li></ul></details>
-<details><summary><h2>Verfügbar</h2><span class="count">3 Vorhaben</span></summary><ul><li>Gemeindemitglieder können eigene Auslagen mit Beleg direkt beim Finanzteam einreichen.<small><span class="modules">Finanzen</span> · Erledigt am 09.12.2026 · Ab Version 0.40.0</small></li><li>Gemeindeteams können Inventar mit Stückzahlen erfassen und nach Standort und Kategorie finden.<small><span class="modules">Ressourcen</span> · Erledigt am 09.12.2026 · Ab Version 0.40.0</small></li><li>Teams können im Sitzungsmodul Themen sammeln, Sitzungen vorbereiten und das fertige Protokoll gezielt mit den vorgesehenen Personen teilen.<small><span class="modules">Sitzungen</span> · Erledigt am 10.12.2026 · Ab Version 0.40.0</small></li></ul></details>
+            <div class="timeline"><details open><summary><h2>Jetzt</h2><span class="count">11 Vorhaben</span></summary><ul><li>Besucherinnen und Besucher können auf einer Gemeindewebsite nach veröffentlichten Seiten suchen.<small><span class="modules">Redaktion</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Die Redaktion kann bisherige Website-Adressen nach einem Seitenumzug weiterverwenden.<small><span class="modules">Redaktion</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Die Redaktion kann festlegen, wann ein Beitrag auf der Website erscheint.<small><span class="modules">Redaktion</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Die Sitzungsleitung kann am Tagesordnungspunkt sehen, wie weit die zugehörige Teamaufgabe ist.<small><span class="modules">Aufgaben, Sitzungen</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Mitglieder können auch ältere ungelesene Hinweise direkt aus ihrem Nachrichteneingang aufrufen.<small><span class="modules">CONNECT-Kern</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Teams können wiederkehrende Einzelaufgaben mit Checklisten aus einer Vorlage anlegen.<small><span class="modules">Aufgaben</span> · Planungszeitraum 09.12.2026 – 22.12.2026</small></li><li>Das Gemeindebüro kann eine Datenauskunft für Personen ohne CONNECT-Konto vorbereiten.<small><strong>Zur Freigabe</strong> · <span class="modules">CONNECT-Kern</span> · Erledigt am 10.12.2026</small></li><li>Die Redaktion kann ungespeicherte Eingaben im Seiteneditor behalten oder beim Verlassen bewusst verwerfen.<small><strong>Zur Freigabe</strong> · <span class="modules">Redaktion</span> · Erledigt am 10.12.2026</small></li><li>Für die geplante Angebotssuche ist festgelegt, wie Besucher passende Angebote finden und wie Ansprechpersonen einzelne Kontaktangaben je Website freigeben und widerrufen können.<small><strong>Zur Freigabe</strong> · <span class="modules">Redaktion</span> · Erledigt am 10.12.2026</small></li><li>Teammitglieder können nach einer abgewiesenen Aufgabenaktion direkt den aktuellen Stand öffnen.<small><strong>Zur Freigabe</strong> · <span class="modules">Aufgaben</span> · Erledigt am 10.12.2026</small></li><li>Teams können ein Projektboard mit Aufgaben und Checklisten als Ausgangspunkt für die nächste Veranstaltung kopieren.<small><strong>Zur Freigabe</strong> · <span class="modules">Aufgaben</span> · Erledigt am 10.12.2026</small></li></ul></details><details><summary><h2>Als Nächstes</h2><span class="count">0 Vorhaben</span></summary><p class="empty">Zurzeit sind keine Vorhaben angekündigt.</p></details><details><summary><h2>Später</h2><span class="count">2 Vorhaben</span></summary><ul><li>Raumverantwortliche können Anfragen von Gemeindeteams und externen Gruppen gemeinsam prüfen, Terminüberschneidungen erkennen und einen Raum verbindlich zusagen.<small><span class="modules">Ressourcen</span></small></li><li>Teams mit einem Jahresbudget sehen, welche Auslagen sie bereits eingereicht haben und wie viel Geld ihnen noch zur Verfügung steht.<small><span class="modules">Finanzen</span></small></li></ul></details></div><section class="released"><h2>Neu verfügbar</h2><ul><li>Gemeindemitglieder können eigene Auslagen mit Beleg direkt beim Finanzteam einreichen.<small><span class="modules">Finanzen</span> · Erledigt am 09.12.2026 · Ab Version 0.40.0</small></li><li>Gemeindeteams können Inventar mit Stückzahlen erfassen und nach Standort und Kategorie finden.<small><span class="modules">Ressourcen</span> · Erledigt am 09.12.2026 · Ab Version 0.40.0</small></li><li>Teams können im Sitzungsmodul Themen sammeln, Sitzungen vorbereiten und das fertige Protokoll gezielt mit den vorgesehenen Personen teilen.<small><span class="modules">Sitzungen</span> · Erledigt am 10.12.2026 · Ab Version 0.40.0</small></li></ul></section>
         </main>
     </body>
 </html>
