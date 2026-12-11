@@ -208,18 +208,25 @@
             let selectedVersion = 'all';
 
             function applyFilters() {
-                let hasResults = false;
-                for (const group of released.querySelectorAll('[data-module]')) {
-                    const matchesModule = selectedModule === 'all' || selectedModule === group.dataset.module;
-                    let hasVersion = false;
+                const available = new Set();
+                const groups = released.querySelectorAll('[data-module]');
+                for (const group of groups) {
                     for (const row of group.querySelectorAll('li')) {
                         row.hidden = selectedVersion !== 'all' && selectedVersion !== row.dataset.version;
-                        if (!row.hidden) hasVersion = true;
+                        if (!row.hidden) available.add(group.dataset.module);
                     }
-                    group.hidden = !matchesModule || !hasVersion;
-                    if (!group.hidden) hasResults = true;
                 }
-                released.querySelector('.filter-empty').hidden = hasResults;
+                if (!available.has(selectedModule)) selectedModule = 'all';
+                for (const button of moduleFilters.querySelectorAll('button')) {
+                    const module = button.dataset.filter;
+                    button.hidden = module !== 'all' && !available.has(module);
+                    button.setAttribute('aria-pressed', String(module === selectedModule));
+                }
+                for (const group of groups) {
+                    const module = group.dataset.module;
+                    group.hidden = !available.has(module) || (selectedModule !== 'all' && selectedModule !== module);
+                }
+                released.querySelector('.filter-empty').hidden = available.size > 0;
             }
 
             for (const filters of [moduleFilters, releaseFilters]) {
@@ -227,10 +234,13 @@
                 filters.addEventListener('click', (event) => {
                     const selected = event.target.closest('button');
                     if (!selected) return;
-                    if (filters === releaseFilters) selectedVersion = selected.dataset.filter;
-                    else selectedModule = selected.dataset.filter;
-                    for (const button of filters.querySelectorAll('button')) {
-                        button.setAttribute('aria-pressed', String(button === selected));
+                    if (filters === releaseFilters) {
+                        selectedVersion = selected.dataset.filter;
+                        for (const button of filters.querySelectorAll('button')) {
+                            button.setAttribute('aria-pressed', String(button === selected));
+                        }
+                    } else {
+                        selectedModule = selected.dataset.filter;
                     }
                     applyFilters();
                 });
