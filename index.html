@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CONNECT Roadmap · Rust</title>
-<meta name="description" content="Erfahre, welche Funktionen der neuen CONNECT-Generation für deine Gemeinde entstehen und welche bereits veröffentlicht sind.">
+<meta name="description" content="Was eure Gemeinde in CONNECT bereits nutzen kann, was in Arbeit ist und welche Funktionen als Nächstes geplant sind.">
 
 <style>:root {
     color-scheme: light;
@@ -190,13 +190,136 @@ figcaption { margin-top:.6rem; font-size:.91rem; color:var(--muted) }
 .archive .gallery { margin-block: 1.5rem }
 dialog .art { max-width: 32rem; margin: auto }
 
-.hero h1{max-width:16ch}.summary{padding-block:1.15rem}.empty{padding:2rem 0}.station:last-child{padding-bottom:3rem}.filters select{max-width:100%}.filters{row-gap:.5rem} @media(max-width:31rem){.hero h1{font-size:clamp(2rem,10vw,2.7rem)}}
+/* Current CONNECT edition. The local archive uses the original layout above. */
+.roadmap {
+    --paper:#fffefa;
+    --ink:#173c32;
+    --action:#165743;
+    --muted:#49645b;
+    --line:#d5dfd6;
+    background:var(--paper);
+    color:var(--ink);
+}
+.roadmap header { background:#eaf1ec }
+.roadmap .top { min-height:4.25rem }
+.roadmap .hero { padding:clamp(1.7rem,3vw,2.4rem) 0 }
+.roadmap .hero h1 { font-size:clamp(2rem,4.7vw,3.8rem); max-width:18ch; text-wrap:balance }
+.roadmap .hills { width:48% }
+.lookup { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; padding-top:1.55rem }
+.lookup .filters { margin:0; gap:.4rem }
+.lookup .filters :is(button,select) { border-radius:.6rem; padding-left:.8rem }
+.lookup .filters button { padding-right:.8rem }
+.lookup .filters .all { min-width:0 }
+.lookup .search { position:relative; flex:1 1 14rem }
+.lookup input { width:100%; min-width:0; height:44px; background:var(--surface); color:var(--ink); font:inherit; border:1px solid #aebfb4; border-radius:.6rem; padding:0 .6rem 0 2.65rem }
+.lookup input::placeholder { color:var(--muted) }
+.lookup svg { width:1.3rem; position:absolute; left:.85rem; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--muted) }
+.feedback { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem; color:var(--muted) }
+.feedback:has(#reset:not([hidden])) { margin-top:.75rem }
+#reset, .roadmap .more, .inspect { background:none; border:none; padding:0; font-weight:650; font-size:.92rem }
+#reset:hover, .roadmap .more:hover, .inspect:hover, .roadmap summary:hover .row-title { text-decoration:underline; text-underline-offset:.2em }
+.roadmap #einblicke { margin-top:1.6rem }
+.roadmap .gallery-heading { color:var(--muted); font-size:.87rem; gap:.55rem }
+.roadmap .gallery-heading h2 { font-size:clamp(1.65rem,2.6vw,2rem); color:var(--ink) }
+.screens { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.15rem; margin-top:1rem }
+.screens article { --tint:#dcece3; --size:202%; --left:0%; --top:0%; max-width:none }
+.screens [data-screen=People] { --tint:#e1e9ef; --size:195%; --left:-30%; --top:14% }
+.screens [data-screen=Teams] { --tint:#f5e5c7; --size:225%; --left:-38%; --top:-33% }
+.screens [data-screen=UsageOverview] { --tint:#e9e2f1; --size:180%; --left:-29%; --top:-91% }
+.screens .shot { position:relative; background:var(--tint); aspect-ratio:1.76; overflow:hidden; border-radius:.85rem }
+.shot > div { position:absolute; inset:12% 0 0 7%; overflow:hidden; border-radius:.45rem 0 0; box-shadow:0 6px 25px #173c3221 }
+.shot img { position:absolute; width:var(--size); height:auto; top:var(--top); left:var(--left) }
+.screens h3 { margin-top:.6rem; font-size:1.04rem; letter-spacing:-.02em }
+.screens .view svg { width:2rem; height:2rem; padding:.45rem; right:.6rem; top:.6rem }
+.screens article:has(.view:hover) h3 { text-decoration:underline; text-underline-offset:.2em }
+.roadmap dialog { width:min(94vw,86rem); padding:0; max-height:94dvh }
+.roadmap dialog[data-layout=mobile] { width:min(94vw,33rem) }
+.screen-head { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; position:sticky; top:0; background:var(--surface); padding:.85rem 1rem; border-bottom:1px solid var(--line); z-index:1 }
+.screen-head h2 { font-size:1.6rem; margin-right:auto }
+.screen-head [role=group] { display:flex; gap:.35rem }
+.screen-head .close { position:static; margin:0; padding:.6rem; width:44px; display:grid; place-items:center }
+.screen-head .close svg { width:1.2rem }
+.roadmap figure { margin:0; padding:1rem; background:var(--surface) }
+.roadmap figure img { max-width:100%; width:auto; height:auto; max-height:calc(94dvh - 11rem); border:1px solid var(--line) }
+.roadmap [data-layout=mobile] img { max-height:none }
+.roadmap figcaption { text-align:center }
+.roadmap #vorhaben { margin-top:2rem; border-top:1px solid #b7cabc; scroll-margin:1rem }
+.roadmap .station { --inset:3rem; margin:0; padding:1.75rem 0; gap:4%; grid-template-columns:minmax(18rem,30%) minmax(0,1fr); position:relative; border:0 }
+.roadmap .station:not([hidden]) ~ .station::after { content:""; position:absolute; top:0; left:var(--inset); right:0; border-top:1px solid var(--line) }
+.roadmap .station:before { content:""; position:absolute; top:0; left:1.05rem; bottom:0; background:#c9d9cc; width:1px }
+.roadmap .station:first-child:before, .roadmap .station.first:before { top:2.8rem }
+.roadmap .station:last-child:before, .roadmap .station.last:before { bottom:calc(100% - 2.8rem) }
+.roadmap .intro h2 { display:flex; align-items:center; gap:.65rem; font-size:clamp(1.35rem,2.05vw,1.66rem); line-height:1.12; text-wrap:wrap }
+.roadmap .pin { width:2.1rem; height:2.1rem; flex:none; position:relative; box-shadow:0 0 0 .3rem var(--surface); border-radius:50%; display:grid; place-items:center; color:var(--text); background:var(--bg) }
+.roadmap .pin svg { width:1.18rem }
+.roadmap .count { color:var(--text); background:var(--bg); font:650 .92rem/1.1 system-ui,sans-serif; font-variant-numeric:tabular-nums; letter-spacing:0; border-radius:.4rem; padding:.28rem .4rem }
+.roadmap .intro :is(p,select) { margin:.6rem 0 0 var(--inset); max-width:calc(100% - var(--inset)); font-size:.93rem }
+.roadmap .projects li { padding:0; border:0 }
+.roadmap .projects li:not(.folded,[hidden]) ~ li { padding-top:1.2rem; margin-top:1.2rem; border-top:1px solid var(--line) }
+.roadmap summary { display:block; list-style:none; position:relative; cursor:pointer; padding-right:2.1rem; min-height:44px }
+.roadmap summary::-webkit-details-marker { display:none }
+.roadmap summary:after { content:'+'; position:absolute; right:.15rem; top:50%; color:var(--action); font-size:1.5rem; transform:translateY(-50%) }
+.roadmap details[open] summary:after { content:'−' }
+.roadmap .row-title { display:block; font-size:1.16rem; font-weight:650; letter-spacing:-.022em; line-height:1.35; margin-top:.24rem; text-wrap:pretty }
+.roadmap .meta { gap:.25rem .6rem }
+.roadmap .since { color:var(--action); font-weight:620 }
+.roadmap .since:before { content:"·"; margin-right:.6rem }
+.roadmap .projects li p { max-width:66ch }
+.roadmap .projects li .date { margin-left:0; font-size:.88rem; color:var(--muted); margin-top:.5rem }
+.roadmap .more, .inspect { margin:.35rem 0 -.5rem; display:inline-flex; align-items:center; gap:.45rem }
+.roadmap .more:after { margin-left:.15rem; content:''; border:solid currentColor; border-width:0 2px 2px 0; padding:.22rem; transform:translateY(-.1rem) rotate(45deg) }
+.roadmap .more[aria-expanded=true]:after { transform:translateY(.12rem) rotate(225deg) }
+.inspect svg { width:1rem }
+@media (max-width:75rem) {
+    .lookup .filters button,.lookup .filters .extra { display:none }
+    .lookup .filters .all { display:block; min-width:12rem }
+}
+@media (max-width:58rem) {
+    .screens { gap:.8rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .screens .shot { aspect-ratio:1.9 }
+    .screens h3 { font-size:1rem }
+    .roadmap .station { grid-template-columns:minmax(15rem,32%) minmax(0,1fr) }
+}
+@media (max-width:47rem) {
+    .roadmap .top { min-height:auto; gap:.35rem .5rem }
+    .roadmap .hero { padding:1.3rem 0 0 }
+    .roadmap .hero > div:first-child { width:100% }
+    .roadmap .hero h1 { font-size:clamp(1.7rem,7.7vw,2.5rem); max-width:18ch }
+    .roadmap .hills { width:min(70%,18rem); margin:-.5rem 0 0 auto }
+    .lookup { padding-top:1rem; gap:.55rem }
+    .lookup .filters { flex:1 0 11rem; max-width:100% }
+    .lookup .filters .all { width:100%; min-width:0 }
+    .roadmap .gallery-heading { gap:.2rem }
+    .roadmap .station { display:block; padding:1.4rem 0; --inset:2.4rem }
+    .roadmap .pin { width:1.7rem; height:1.7rem }
+    .roadmap .pin svg { width:1rem }
+    .roadmap .station:before { left:.85rem }
+    .roadmap .station:first-child:before, .roadmap .station.first:before { top:2.25rem }
+    .roadmap .station:last-child:before, .roadmap .station.last:before { bottom:calc(100% - 2.25rem) }
+    .roadmap .projects { margin:.9rem 0 0 var(--inset) }
+    .roadmap .row-title { font-size:1.04rem }
+    .roadmap .intro p { margin-top:.35rem }
+    .roadmap .intro h2 { font-size:1.42rem }
+    .roadmap #vorhaben { margin-top:1.4rem }
+    .roadmap .meta { font-size:.82rem }
+    .roadmap .gallery-heading h2 { flex-basis:100% }
+}
+@media (max-width:36rem) {
+    .screens { gap:1rem .75rem }
+    .screens .shot { aspect-ratio:1.7 }
+    .screens .view svg { width:1.7rem; height:1.7rem; top:.3rem; right:.3rem }
+    .screens h3 { font-size:clamp(.84rem,3.7vw,1rem); margin-top:.4rem }
+    .screen-head [role=group] { order:3; width:100% }
+    .screen-head h2 { font-size:1.35rem }
+    .roadmap figure { padding:.65rem }
+    .roadmap .top a { display:none }
+}
 </style></head>
-<body><a class="skip" href="#vorhaben">Zu den Vorhaben</a>
+<body class="roadmap"><a class="skip" href="#vorhaben">Zu den Vorhaben</a>
 <header><div class="wrap"><div class="top">
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#195449"/><path d="M24 10.5a9.5 9.5 0 1 0 0 13" fill="none" stroke="#fffefa" stroke-width="4" stroke-linecap="round"/></svg>CONNECT <span>Roadmap</span></div>
-<p>Planungsstand vom 28.12.2026</p><a href="#neu-verfuegbar">Verfügbar ↓</a></div>
-<div class="hero"><div><h1>Die nächste Generation von CONNECT</h1><p>Hier siehst du, was für deine Gemeinde entsteht. „Fertig entwickelt“ bedeutet, dass die Funktion noch auf ihre Veröffentlichung wartet.</p></div>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#165743"/><path d="M24 10.5a9.5 9.5 0 1 0 0 13" fill="none" stroke="#fffefa" stroke-width="4" stroke-linecap="round"/></svg>CONNECT <span>Roadmap</span></div>
+<p>Stand 28.12.2026</p><a href="#vorhaben">Zu den Vorhaben ↓</a></div>
+<div class="hero"><div><h1>Die nächste Generation von CONNECT</h1></div>
 <div class="hills" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 148">
   <defs>
     <path id="fir" d="M0 0v-7h-9l5-12h-3l7-21 7 21H4L9-7H2v7Z"/>
@@ -218,142 +341,664 @@ dialog .art { max-width: 32rem; margin: auto }
   <path fill="#174c47" d="m305 99 15-52 15 52h-12v15h-6V99zm35-12 11-40 12 40h-10v12h-5V87z"/>
 </svg>
 </div></div></div></header>
-<main class="wrap"><ul class="summary" aria-label="Stand der Planung"><li class="done" data-state="done"><strong>9</strong> fertig entwickelt</li><li class="next" data-state="next"><strong>6</strong> eingeplant</li></ul>
-<div class="filters" role="group" aria-label="Nach Bereich filtern" hidden>
-    <button type="button" value="" aria-pressed="true">Alle Bereiche</button><button type="button" value="Berechtigungen" aria-pressed="false">Berechtigungen</button><button type="button" value="Dokumente" aria-pressed="false">Dokumente</button><button type="button" value="Kommunikation" aria-pressed="false">Kommunikation</button><button type="button" value="Medien" aria-pressed="false">Medien</button><button type="button" value="Mein Konto" aria-pressed="false">Mein Konto</button>
-    <select class="extra" aria-label="Weitere Bereiche"><option value="" disabled>Weitere Bereiche</option><option>Personen</option><option>Teams</option><option>Übersicht</option><option>Verwaltung</option></select>
-    <select class="all" aria-label="Bereich auswählen"><option value="">Alle Bereiche</option><option>Berechtigungen</option><option>Dokumente</option><option>Kommunikation</option><option>Medien</option><option>Mein Konto</option><option>Personen</option><option>Teams</option><option>Übersicht</option><option>Verwaltung</option></select>
-    </div><p id="result" class="sr" role="status"></p><div id="vorhaben" tabindex="-1"><section class="station" id="jetzt" tabindex="-1"><div class="intro"><h2>Jetzt</h2><p>Diese Funktionen entstehen gerade oder warten auf die Freigabe für Gemeinden.</p></div>
-    <div class="projects"><ul><li data-modules="Verwaltung" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Verwaltung</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Technische Störungen im Journal finden</h3><p>Du kannst das Journal nach technischen Störungen filtern. So findest du die passenden Meldungen, ohne alle Einträge durchzugehen.</p></li><li data-modules="Berechtigungen" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Berechtigungen</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Zugriff auf Störungsmeldungen gesondert regeln</h3><p>Ihr könnt mit einem eigenen Leserecht festlegen, wer Meldungen zu technischen Störungen einsehen darf.</p></li><li data-modules="Verwaltung" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Verwaltung</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Zugriffsprotokolle je Bereich verwalten</h3><p>Ihr legt für jeden Bereich fest, ob Zugriffe protokolliert werden. Mit der passenden Berechtigung könnt ihr die Einträge einsehen. Nach Ablauf der Frist werden sie ausgeblendet und automatisch gelöscht.</p></li><li data-modules="Verwaltung" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Verwaltung</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Änderungen an Bereichen, Ordnern und im Archiv verfolgen</h3><p>Im Journal siehst du, was sich an Bereichen und Ordnern sowie im Archiv geändert hat.</p></li><li data-modules="Personen" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Personen</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Änderungen an Profilfotos nachvollziehen</h3><p>Du kannst in der Personenakte und im Medienjournal nachsehen, wann sich das Profilfoto einer Person geändert hat.</p></li><li data-modules="Berechtigungen" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Berechtigungen</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Dateien bei Kontosperren und Teamarchivierung schützen</h3><p>Wenn ihr ein Konto sperrt oder ein Team archiviert, schützt ihr auch die zugehörigen Dateien vor unberechtigtem Zugriff.</p></li><li data-modules="Verwaltung" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Verwaltung</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Module im Katalog kennenlernen</h3><p>Du siehst im Katalog, wofür ein Modul gedacht ist. Bei Bedarf kannst du weitere Details aufrufen.</p></li><li data-modules="Verwaltung" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Verwaltung</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Dauerhaft aktive Funktionen erkennen</h3><p>In der Modulübersicht siehst du, welche Funktionen für eure Gemeinde immer aktiv sind.</p></li><li data-modules="Personen" data-version="">
-  <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Personen</span>
-  <span class="date">Entwickelt am 28.12.2026</span></div>
-  <h3>Profilfotos in der Personenakte verwalten</h3><p>Du kannst ein Foto direkt in der Personenakte hochladen, zuschneiden, ersetzen oder entfernen. Auch beim Archivieren, Zusammenführen und Löschen von Akten wird das Foto geschützt.</p></li></ul><button class="more" aria-expanded="false" hidden></button></div></section><section class="station" id="als-naechstes" tabindex="-1"><div class="intro"><h2>Als Nächstes</h2><p>Diese Vorhaben sind für die Umsetzung eingeplant.</p></div>
-    <div class="projects"><ul><li data-modules="Medien" data-version="">
-  <div class="meta"><span class="badge next">Eingeplant</span><span>Medien</span>
+<main class="wrap"><div class="lookup" hidden>
+    <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><input type="search" aria-label="Funktion suchen" placeholder="Funktion suchen" autocomplete="off"></label>
+    <div class="filters" role="group" aria-label="Nach Bereich filtern">
+      <button type="button" value="" aria-pressed="true">Alle Bereiche</button><button type="button" value="Berechtigungen" aria-pressed="false">Berechtigungen</button><button type="button" value="Dokumente" aria-pressed="false">Dokumente</button><button type="button" value="Kommunikation" aria-pressed="false">Kommunikation</button><button type="button" value="Medien" aria-pressed="false">Medien</button>
+      <select class="extra" aria-label="Weitere Bereiche"><option value="" disabled>Weitere Bereiche</option><option>Mein Konto</option><option>Personen</option><option>Teams</option><option>Übersicht</option><option>Verwaltung</option></select>
+      <select class="all" aria-label="Bereich auswählen"><option value="">Alle Bereiche</option><option>Berechtigungen</option><option>Dokumente</option><option>Kommunikation</option><option>Medien</option><option>Mein Konto</option><option>Personen</option><option>Teams</option><option>Übersicht</option><option>Verwaltung</option></select>
+    </div>
   </div>
-  <h3>Änderungen an Dateien und Freigaben nachvollziehen</h3><p>Du siehst im Journal, welche Dateien hochgeladen, freigegeben, gesperrt oder gelöscht wurden. Auch die Erstellung und den Widerruf von Downloadlinks kannst du nachvollziehen.</p></li><li data-modules="Medien" data-version="">
-  <div class="meta"><span class="badge next">Eingeplant</span><span>Medien</span>
-  </div>
-  <h3>Ausgewählte Dateien befristet teilen</h3><p>Du kannst ausgewählte Dateien für begrenzte Zeit zum Herunterladen ohne Anmeldung freigeben. Die Freigabe kannst du vorzeitig widerrufen.</p></li><li data-modules="Dokumente" data-version="">
-  <div class="meta"><span class="badge next">Eingeplant</span><span>Dokumente</span>
-  </div>
-  <h3>Die Suche in PDF-Dateien gezielt einschalten und nutzen</h3><p>Ihr legt für jeden Bereich oder Ordner fest, ob die PDF-Suche aktiv ist. So kannst du etwa einen Gemeindebrief anhand einer Textstelle und der Seitenzahl wiederfinden.</p></li><li data-modules="Medien" data-version="">
-  <div class="meta"><span class="badge next">Eingeplant</span><span>Medien</span>
-  </div>
-  <h3>Interne und externe Dateidownloads nachvollziehen</h3><p>Im Zugriffsprotokoll siehst du, wann intern Originaldateien heruntergeladen wurden. Externe Downloads werden anonym erfasst.</p></li><li data-modules="Medien" data-version="">
-  <div class="meta"><span class="badge next">Eingeplant</span><span>Medien</span>
-  </div>
-  <h3>Persönliche Dateien und Teamdateien getrennt ablegen</h3><p>Du findest persönliche Dateien und Teamdateien in getrennten Ordnern. Dort kannst du Medien öffnen und beim Hochladen den Fortschritt sehen.</p></li><li data-modules="Medien" data-version="">
-  <div class="meta"><span class="badge next">Eingeplant</span><span>Medien</span>
-  </div>
-  <h3>Teamdateien freigeben und löschen</h3><p>Du kannst Teamdateien direkt in der Dateiliste freigeben oder sicher löschen. Bei der Freigabe bleiben die Originale geschützt.</p></li></ul><button class="more" aria-expanded="false" hidden></button></div></section><section class="station" id="neu-verfuegbar" tabindex="-1"><div class="intro"><h2>Verfügbar</h2><p>Diese Funktionen sind in einer veröffentlichten Version von CONNECT Rust enthalten.</p><select id="release" aria-label="Nach Version filtern" hidden><option value="">Alle Versionen</option><option>v0.1.2</option><option>v0.1.0</option></select></div>
-    <div class="projects"><ul><li data-modules="Verwaltung" data-version="v0.1.2">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Verwaltung</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.2</span></div>
-  <h3>Nutzungsstatistik einsehen und die Erfassung steuern</h3><p>Du kannst in der Verwaltung die lokale Erfassung ein- und ausschalten. Für abgeschlossene Monate siehst du, wie oft einzelne Funktionen genutzt wurden. Kleine Fallzahlen bleiben geschützt.</p></li><li data-modules="Personen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Personen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Archivierte Personen endgültig löschen</h3><p>Du kannst archivierte Personeneinträge endgültig entfernen, wenn ihr sie nicht mehr benötigt.</p></li><li data-modules="Übersicht" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Übersicht</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Aufgaben und Beiträge auf der Startseite sehen</h3><p>Du siehst offene Aufgaben und Beiträge aus verschiedenen Bereichen auf deiner Startseite. Auf dem Handy stehen offene Aufgaben vor einem leeren Postfach.</p></li><li data-modules="Kommunikation" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Kommunikation</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Benachrichtigungen im eigenen Postfach lesen</h3><p>Du kannst dein Postfach direkt auf der Übersicht oder über das Hauptmenü öffnen und deine Benachrichtigungen lesen.</p></li><li data-modules="Mein Konto" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Mein Konto</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Benutzerbild</h3><p>Du kannst ein Bild auswählen, zuschneiden und wieder entfernen.</p></li><li data-modules="Mein Konto" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Mein Konto</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Das eigene Profil und die Kontoeinstellungen verwalten</h3><p>Du findest dein Profil, deine Sicherheitseinstellungen und die weiteren Einstellungen für dein Konto in der gewählten Sprache.</p></li><li data-modules="Personen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Personen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Den Gemeindestatus benennen und Änderungen regeln</h3><p>Ihr könnt eigene Bezeichnungen für den Gemeindestatus festlegen und bestimmen, wann Änderungen vorgeschlagen oder automatisch übernommen werden.</p></li><li data-modules="Mein Konto" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Mein Konto</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Die Anmeldung zusätzlich absichern</h3><p>Du kannst deine Anmeldung mit einem zweiten Faktor schützen. Falls dir dieser fehlt, kannst du einen Wiederherstellungscode nutzen.</p></li><li data-modules="Übersicht" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Übersicht</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Die eigenen Bereiche über die Seitenleiste öffnen</h3><p>Über die Seitenleiste gelangst du zu den Bereichen, für die du eine Berechtigung hast.</p></li><li data-modules="Verwaltung" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Verwaltung</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Die Registrierung regeln und Passwörter selbst zurücksetzen</h3><p>Bei der Einrichtung eurer Gemeinde könnt ihr festlegen, ob sich Personen selbst registrieren dürfen. Ein vergessenes Passwort kannst du selbst zurücksetzen.</p></li><li data-modules="Verwaltung" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Verwaltung</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Die Zustellung von E-Mails zu Benutzerkonten prüfen</h3><p>Mit der passenden Berechtigung kannst du die Zustellungsübersicht über das Menü öffnen und den Versand von E-Mails zu Benutzerkonten prüfen.</p></li><li data-modules="Dokumente" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Dokumente</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Dokumente in der Personenakte ablegen</h3><p>Du kannst aus der Personenakte einen verfügbaren Dokumenttyp auswählen und Dokumente unter Berücksichtigung ihrer Vertraulichkeit ablegen.</p></li><li data-modules="Verwaltung" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Verwaltung</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Erscheinungsbild und Sprache der Gemeinde anpassen</h3><p>Ihr könnt das Erscheinungsbild mit Gemeindemotiven anpassen und zwischen Deutsch, Englisch und Spanisch wählen.</p></li><li data-modules="Berechtigungen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Berechtigungen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Geltende Zugriffsrechte nachvollziehen</h3><p>Du kannst nach Rollen filtern und nachvollziehen, welche Rechte tatsächlich gelten. Prüfungen der Zugriffsrechte werden protokolliert.</p></li><li data-modules="Personen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Personen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Haushalte und Familienbeziehungen erfassen</h3><p>Du kannst Personen einem Haushalt zuordnen und Eltern, Kinder und Ehepartner miteinander verknüpfen. Auch Kennungen aus anderen Systemen kannst du hinterlegen.</p></li><li data-modules="Verwaltung" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Verwaltung</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Konten und Rollen</h3><p>Die Verwaltung findet Konten und Berechtigungen an einem Ort.</p></li><li data-modules="Teams" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Teams</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Meine Teams</h3><p>Mitglieder können ihre Teams direkt von der Übersicht aus öffnen.</p></li><li data-modules="Personen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Personen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Personen erfassen und mit bestehenden Konten verbinden</h3><p>Du kannst Personen erfassen, ihre Angaben in einer Seitenleiste ansehen und ihnen gezielt ein bestehendes Konto zuordnen.</p></li><li data-modules="Personen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Personen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Personen kennzeichnen und dynamische Listen erstellen</h3><p>Du kannst Personen mit eigenen Kennzeichnungen versehen und daraus Listen bilden, die sich automatisch anpassen.</p></li><li data-modules="Personen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Personen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Personen suchen und filtern</h3><p>Du kannst Personen suchen und die Liste mit Filtern eingrenzen. Deine Filter bleiben beim Arbeiten mit der Liste erhalten.</p></li><li data-modules="Personen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Personen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Personen unterwegs</h3><p>Du kannst Personen auf dem Smartphone suchen und ihre Angaben bearbeiten.</p></li><li data-modules="Berechtigungen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Berechtigungen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Persönliche Befugnisse und befristete Verantwortung vergeben</h3><p>Ihr könnt einzelnen Personen zusätzliche Befugnisse geben und die Verantwortung für die Systemverwaltung zeitlich begrenzen.</p></li><li data-modules="Teams" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Teams</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Teammitglieder auswählen und unterscheiden</h3><p>Du kannst Mitglieder gezielt auswählen und ihre Zugehörigkeit zum Team verwalten. Vor Änderungen kannst du Personen mit gleichem Namen unterscheiden.</p></li><li data-modules="Teams" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Teams</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Teams gliedern und beschreiben</h3><p>Ihr könnt Teams und Unterteams anlegen und sie mit Bildern und Beschreibungen leichter erkennbar machen.</p></li><li data-modules="Verwaltung" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Verwaltung</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Vertrauliche Angaben und ihren Verlauf verwalten</h3><p>Du kannst vertrauliche Angaben pflegen und anhand ihres Verlaufs nachvollziehen, wie sie sich geändert haben.</p></li><li data-modules="Verwaltung" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Verwaltung</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Vorgänge im Journal suchen und filtern</h3><p>Du kannst das Journal durchsuchen, Einträge filtern und sortieren, um bestimmte Vorgänge in der Gemeinde nachzuvollziehen.</p></li><li data-modules="Berechtigungen" data-version="v0.1.0">
-  <div class="meta"><span class="badge released">Verfügbar</span><span>Berechtigungen</span>
-  <span class="date">Veröffentlicht am 27.12.2026 · Ab Version v0.1.0</span></div>
-  <h3>Zugriffsrechte für Konten und Teams in Rollenprofilen bündeln</h3><p>Ihr könnt festlegen, welche Bereiche und Funktionen ein Rollenprofil freigibt, und es Konten oder Teams zuordnen.</p></li></ul><button class="more" aria-expanded="false" hidden></button></div></section></div></main>
-<script type="module">export function bind(document) {
+  <div class="feedback"><p id="result" role="status"></p><button id="reset" hidden>Filter zurücksetzen</button></div>
+<div id="vorhaben" tabindex="-1"><section class="station released" id="neu-verfuegbar" aria-labelledby="heading-released" tabindex="-1">
+      <div class="intro"><h2 id="heading-released"><span class="pin"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Verfügbar <span class="count">27</span></h2>
+      <select id="release" aria-label="Nach Version filtern" hidden><option value="">Alle Versionen</option><option>v0.1.2</option><option>v0.1.0</option></select></div>
+      <div class="projects"><ul id="items-released"><li data-modules="Verwaltung" data-version="v0.1.2">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Verwaltung
+          <span class="since">Ab Version v0.1.2</span></span>
+        <span class="row-title">Nutzungsstatistik einsehen und die Erfassung steuern</span>
+      </summary>
+      <p>Du kannst in der Verwaltung die lokale Erfassung ein- und ausschalten. Für abgeschlossene Monate siehst du, wie oft einzelne Funktionen genutzt wurden. Kleine Fallzahlen bleiben geschützt.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Personen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Archivierte Personen endgültig löschen</span>
+      </summary>
+      <p>Du kannst archivierte Personeneinträge endgültig entfernen, wenn ihr sie nicht mehr benötigt.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Übersicht" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Übersicht
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Aufgaben und Beiträge auf der Startseite sehen</span>
+      </summary>
+      <p>Du siehst offene Aufgaben und Beiträge aus verschiedenen Bereichen auf deiner Startseite. Auf dem Handy stehen offene Aufgaben vor einem leeren Postfach.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Kommunikation" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Kommunikation
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Benachrichtigungen im eigenen Postfach lesen</span>
+      </summary>
+      <p>Du kannst dein Postfach direkt auf der Übersicht oder über das Hauptmenü öffnen und deine Benachrichtigungen lesen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Mein Konto" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Mein Konto
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Benutzerbild</span>
+      </summary>
+      <p>Du kannst ein Bild auswählen, zuschneiden und wieder entfernen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Mein Konto" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Mein Konto
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Das eigene Profil und die Kontoeinstellungen verwalten</span>
+      </summary>
+      <p>Du findest dein Profil, deine Sicherheitseinstellungen und die weiteren Einstellungen für dein Konto in der gewählten Sprache.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Personen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Den Gemeindestatus benennen und Änderungen regeln</span>
+      </summary>
+      <p>Ihr könnt eigene Bezeichnungen für den Gemeindestatus festlegen und bestimmen, wann Änderungen vorgeschlagen oder automatisch übernommen werden.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Mein Konto" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Mein Konto
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Die Anmeldung zusätzlich absichern</span>
+      </summary>
+      <p>Du kannst deine Anmeldung mit einem zweiten Faktor schützen. Falls dir dieser fehlt, kannst du einen Wiederherstellungscode nutzen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Übersicht" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Übersicht
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Die eigenen Bereiche über die Seitenleiste öffnen</span>
+      </summary>
+      <p>Über die Seitenleiste gelangst du zu den Bereichen, für die du eine Berechtigung hast.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Verwaltung
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Die Registrierung regeln und Passwörter selbst zurücksetzen</span>
+      </summary>
+      <p>Bei der Einrichtung eurer Gemeinde könnt ihr festlegen, ob sich Personen selbst registrieren dürfen. Ein vergessenes Passwort kannst du selbst zurücksetzen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Verwaltung
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Die Zustellung von E-Mails zu Benutzerkonten prüfen</span>
+      </summary>
+      <p>Mit der passenden Berechtigung kannst du die Zustellungsübersicht über das Menü öffnen und den Versand von E-Mails zu Benutzerkonten prüfen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Dokumente" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Dokumente
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Dokumente in der Personenakte ablegen</span>
+      </summary>
+      <p>Du kannst aus der Personenakte einen verfügbaren Dokumenttyp auswählen und Dokumente unter Berücksichtigung ihrer Vertraulichkeit ablegen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Verwaltung
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Erscheinungsbild und Sprache der Gemeinde anpassen</span>
+      </summary>
+      <p>Ihr könnt das Erscheinungsbild mit Gemeindemotiven anpassen und zwischen Deutsch, Englisch und Spanisch wählen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Berechtigungen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Berechtigungen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Geltende Zugriffsrechte nachvollziehen</span>
+      </summary>
+      <p>Du kannst nach Rollen filtern und nachvollziehen, welche Rechte tatsächlich gelten. Prüfungen der Zugriffsrechte werden protokolliert.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Personen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Haushalte und Familienbeziehungen erfassen</span>
+      </summary>
+      <p>Du kannst Personen einem Haushalt zuordnen und Eltern, Kinder und Ehepartner miteinander verknüpfen. Auch Kennungen aus anderen Systemen kannst du hinterlegen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Verwaltung
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Konten und Rollen</span>
+      </summary>
+      <p>Die Verwaltung findet Konten und Berechtigungen an einem Ort.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Teams" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Teams
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Meine Teams</span>
+      </summary>
+      <p>Mitglieder können ihre Teams direkt von der Übersicht aus öffnen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Personen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Personen erfassen und mit bestehenden Konten verbinden</span>
+      </summary>
+      <p>Du kannst Personen erfassen, ihre Angaben in einer Seitenleiste ansehen und ihnen gezielt ein bestehendes Konto zuordnen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Personen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Personen kennzeichnen und dynamische Listen erstellen</span>
+      </summary>
+      <p>Du kannst Personen mit eigenen Kennzeichnungen versehen und daraus Listen bilden, die sich automatisch anpassen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Personen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Personen suchen und filtern</span>
+      </summary>
+      <p>Du kannst Personen suchen und die Liste mit Filtern eingrenzen. Deine Filter bleiben beim Arbeiten mit der Liste erhalten.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Personen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Personen unterwegs</span>
+      </summary>
+      <p>Du kannst Personen auf dem Smartphone suchen und ihre Angaben bearbeiten.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Berechtigungen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Berechtigungen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Persönliche Befugnisse und befristete Verantwortung vergeben</span>
+      </summary>
+      <p>Ihr könnt einzelnen Personen zusätzliche Befugnisse geben und die Verantwortung für die Systemverwaltung zeitlich begrenzen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Teams" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Teams
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Teammitglieder auswählen und unterscheiden</span>
+      </summary>
+      <p>Du kannst Mitglieder gezielt auswählen und ihre Zugehörigkeit zum Team verwalten. Vor Änderungen kannst du Personen mit gleichem Namen unterscheiden.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Teams" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Teams
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Teams gliedern und beschreiben</span>
+      </summary>
+      <p>Ihr könnt Teams und Unterteams anlegen und sie mit Bildern und Beschreibungen leichter erkennbar machen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Verwaltung
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Vertrauliche Angaben und ihren Verlauf verwalten</span>
+      </summary>
+      <p>Du kannst vertrauliche Angaben pflegen und anhand ihres Verlaufs nachvollziehen, wie sie sich geändert haben.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Verwaltung
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Vorgänge im Journal suchen und filtern</span>
+      </summary>
+      <p>Du kannst das Journal durchsuchen, Einträge filtern und sortieren, um bestimmte Vorgänge in der Gemeinde nachzuvollziehen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li><li data-modules="Berechtigungen" data-version="v0.1.0">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge released sr">Verfügbar </span>Berechtigungen
+          <span class="since">Ab Version v0.1.0</span></span>
+        <span class="row-title">Zugriffsrechte für Konten und Teams in Rollenprofilen bündeln</span>
+      </summary>
+      <p>Ihr könnt festlegen, welche Bereiche und Funktionen ein Rollenprofil freigibt, und es Konten oder Teams zuordnen.</p>
+      <p class="date">Veröffentlicht am 27.12.2026</p>
+      
+    </details></li></ul>
+        <button class="more" aria-controls="items-released" aria-expanded="false" hidden></button></div>
+    </section><section class="station done" id="fertig" aria-labelledby="heading-done" tabindex="-1">
+      <div class="intro"><h2 id="heading-done"><span class="pin"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14M5 21h14M7 3v3c0 3 3 4 5 6-2 2-5 3-5 6v3m10-18v3c0 3-3 4-5 6 2 2 5 3 5 6v3"/></svg></span>Fertig entwickelt <span class="count">9</span></h2>
+      <p>Noch nicht veröffentlicht.</p></div>
+      <div class="projects"><ul id="items-done"><li data-modules="Verwaltung" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Verwaltung
+          </span>
+        <span class="row-title">Technische Störungen im Journal finden</span>
+      </summary>
+      <p>Du kannst das Journal nach technischen Störungen filtern. So findest du die passenden Meldungen, ohne alle Einträge durchzugehen.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li><li data-modules="Berechtigungen" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Berechtigungen
+          </span>
+        <span class="row-title">Zugriff auf Störungsmeldungen gesondert regeln</span>
+      </summary>
+      <p>Ihr könnt mit einem eigenen Leserecht festlegen, wer Meldungen zu technischen Störungen einsehen darf.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Verwaltung
+          </span>
+        <span class="row-title">Zugriffsprotokolle je Bereich verwalten</span>
+      </summary>
+      <p>Ihr legt für jeden Bereich fest, ob Zugriffe protokolliert werden. Mit der passenden Berechtigung könnt ihr die Einträge einsehen. Nach Ablauf der Frist werden sie ausgeblendet und automatisch gelöscht.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Verwaltung
+          </span>
+        <span class="row-title">Änderungen an Bereichen, Ordnern und im Archiv verfolgen</span>
+      </summary>
+      <p>Im Journal siehst du, was sich an Bereichen und Ordnern sowie im Archiv geändert hat.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Personen
+          </span>
+        <span class="row-title">Änderungen an Profilfotos nachvollziehen</span>
+      </summary>
+      <p>Du kannst in der Personenakte und im Medienjournal nachsehen, wann sich das Profilfoto einer Person geändert hat.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li><li data-modules="Berechtigungen" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Berechtigungen
+          </span>
+        <span class="row-title">Dateien bei Kontosperren und Teamarchivierung schützen</span>
+      </summary>
+      <p>Wenn ihr ein Konto sperrt oder ein Team archiviert, schützt ihr auch die zugehörigen Dateien vor unberechtigtem Zugriff.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Verwaltung
+          </span>
+        <span class="row-title">Module im Katalog kennenlernen</span>
+      </summary>
+      <p>Du siehst im Katalog, wofür ein Modul gedacht ist. Bei Bedarf kannst du weitere Details aufrufen.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li><li data-modules="Verwaltung" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Verwaltung
+          </span>
+        <span class="row-title">Dauerhaft aktive Funktionen erkennen</span>
+      </summary>
+      <p>In der Modulübersicht siehst du, welche Funktionen für eure Gemeinde immer aktiv sind.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li><li data-modules="Personen" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge done sr">Fertig entwickelt </span>Personen
+          </span>
+        <span class="row-title">Profilfotos in der Personenakte verwalten</span>
+      </summary>
+      <p>Du kannst ein Foto direkt in der Personenakte hochladen, zuschneiden, ersetzen oder entfernen. Auch beim Archivieren, Zusammenführen und Löschen von Akten wird das Foto geschützt.</p>
+      <p class="date">Entwickelt am 28.12.2026</p>
+      
+    </details></li></ul>
+        <button class="more" aria-controls="items-done" aria-expanded="false" hidden></button></div>
+    </section><section class="station next" id="als-naechstes" aria-labelledby="heading-next" tabindex="-1">
+      <div class="intro"><h2 id="heading-next"><span class="pin"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 11h18M8 16h3"/></svg></span>Eingeplant <span class="count">6</span></h2>
+      </div>
+      <div class="projects"><ul id="items-next"><li data-modules="Medien" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge next sr">Eingeplant </span>Medien
+          </span>
+        <span class="row-title">Änderungen an Dateien und Freigaben nachvollziehen</span>
+      </summary>
+      <p>Du siehst im Journal, welche Dateien hochgeladen, freigegeben, gesperrt oder gelöscht wurden. Auch die Erstellung und den Widerruf von Downloadlinks kannst du nachvollziehen.</p>
+      
+      
+    </details></li><li data-modules="Medien" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge next sr">Eingeplant </span>Medien
+          </span>
+        <span class="row-title">Ausgewählte Dateien befristet teilen</span>
+      </summary>
+      <p>Du kannst ausgewählte Dateien für begrenzte Zeit zum Herunterladen ohne Anmeldung freigeben. Die Freigabe kannst du vorzeitig widerrufen.</p>
+      
+      
+    </details></li><li data-modules="Dokumente" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge next sr">Eingeplant </span>Dokumente
+          </span>
+        <span class="row-title">Die Suche in PDF-Dateien gezielt einschalten und nutzen</span>
+      </summary>
+      <p>Ihr legt für jeden Bereich oder Ordner fest, ob die PDF-Suche aktiv ist. So kannst du etwa einen Gemeindebrief anhand einer Textstelle und der Seitenzahl wiederfinden.</p>
+      
+      
+    </details></li><li data-modules="Medien" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge next sr">Eingeplant </span>Medien
+          </span>
+        <span class="row-title">Interne und externe Dateidownloads nachvollziehen</span>
+      </summary>
+      <p>Im Zugriffsprotokoll siehst du, wann intern Originaldateien heruntergeladen wurden. Externe Downloads werden anonym erfasst.</p>
+      
+      
+    </details></li><li data-modules="Medien" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge next sr">Eingeplant </span>Medien
+          </span>
+        <span class="row-title">Persönliche Dateien und Teamdateien getrennt ablegen</span>
+      </summary>
+      <p>Du findest persönliche Dateien und Teamdateien in getrennten Ordnern. Dort kannst du Medien öffnen und beim Hochladen den Fortschritt sehen.</p>
+      
+      
+    </details></li><li data-modules="Medien" data-version="">
+    <details>
+      <summary>
+        <span class="meta"><span class="badge next sr">Eingeplant </span>Medien
+          </span>
+        <span class="row-title">Teamdateien freigeben und löschen</span>
+      </summary>
+      <p>Du kannst Teamdateien direkt in der Dateiliste freigeben oder sicher löschen. Bei der Freigabe bleiben die Originale geschützt.</p>
+      
+      
+    </details></li></ul>
+        <button class="more" aria-controls="items-next" aria-expanded="false" hidden></button></div>
+    </section></div></main>
+<script type="module">function bindScreens(doc) {
+  const panel = doc.querySelector('#einblicke');
+  if (!panel) return;
+  const dialog = panel.querySelector('dialog');
+  if (typeof dialog.showModal !== 'function') return;
+  const devices = dialog.querySelectorAll('[data-device]');
+  const frame = dialog.querySelector('.screen-image');
+  let current, opener;
+  function show(device) {
+    for (const choice of devices)
+      choice.setAttribute('aria-pressed', String(choice.dataset.device === device));
+    const source = device === 'mobile' ? current.querySelector('template').content : current;
+    const image = source.querySelector('img').cloneNode();
+    frame.replaceChildren(image);
+    dialog.dataset.layout = device;
+    dialog.querySelector('figcaption').textContent =
+      image.alt + ' Aufnahme aus CONNECT ' + current.dataset.capture + ' mit Beispieldaten.';
+    dialog.scrollTop = 0;
+  }
+  for (const choice of devices)
+    choice.addEventListener('click', () => show(choice.dataset.device));
+  for (const card of panel.querySelectorAll('article')) {
+    const row = doc.querySelector('li[data-screen="' + card.dataset.screen + '"]');
+    for (const button of [card.querySelector('.view'), row.querySelector('.inspect')]) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        current = card;
+        opener = button;
+        dialog.querySelector('h2').textContent = card.querySelector('h3').textContent;
+        show(doc.defaultView.matchMedia('(max-width: 42rem)').matches ? 'mobile' : 'desktop');
+        dialog.showModal();
+      });
+    }
+  }
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+      dialog.close();
+  });
+}
+
+function bindRoadmap(doc) {
+  const lookup = doc.querySelector('.lookup');
+  if (!lookup) return;
+  const input = lookup.querySelector('input');
+  const select = lookup.querySelector('.all');
+  const extra = lookup.querySelector('.extra');
+  const release = doc.querySelector('#release');
+  const reset = doc.querySelector('#reset');
+  const items = [...doc.querySelectorAll('.projects li')];
+  const sections = doc.querySelectorAll('.station');
+  const gallery = doc.querySelector('#einblicke');
+  const jump = doc.querySelector('.top a');
+  const normalize = (s) =>
+    s
+      .toLowerCase()
+      .replaceAll('ä', 'ae')
+      .replaceAll('ö', 'oe')
+      .replaceAll('ü', 'ue')
+      .replaceAll('ß', 'ss')
+      .replace(/[-\s]+/g, '');
+  const texts = items.map((row) => {
+    const name = row.dataset.screen
+      ? gallery.querySelector('article[data-screen="' + row.dataset.screen + '"] h3')
+          .textContent
+      : '';
+    const alias = /benutzerbild|profilfoto/i.test(row.querySelector('.row-title').textContent)
+      ? 'Profilbild Profilfoto Benutzerbild'
+      : '';
+    return normalize(
+      row.querySelector('summary').textContent +
+        ' ' +
+        row.querySelector('p').textContent +
+        ' ' +
+        alias +
+        ' ' +
+        name,
+    );
+  });
+  const active = () => Boolean(input.value.trim() || select.value || release?.value);
+  function show(section, expanded) {
+    const rows = [...section.querySelectorAll('li:not([hidden])')];
+    const limit = active() ? 5 : 1;
+    const more = section.querySelector('.more');
+    rows.forEach((row, i) => row.classList.toggle('folded', !expanded && i >= limit));
+    more.hidden = rows.length <= limit;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded
+      ? 'Weniger anzeigen'
+      : rows.length - limit === 1
+        ? 'Ein weiteres Vorhaben anzeigen'
+        : rows.length - limit + ' weitere anzeigen';
+    section.querySelector('.count').textContent = rows.length;
+    section.hidden = !rows.length;
+    return rows;
+  }
+  function update() {
+    const topic = select.value;
+    for (const b of lookup.querySelectorAll('button'))
+      b.setAttribute('aria-pressed', String(b.value === topic));
+    if (extra) {
+      extra.value = [...extra.options].some((o) => o.value === topic) ? topic : '';
+      extra.classList.toggle('custom', Boolean(extra.value));
+    }
+    const words = input.value.trim().split(/\s+/).map(normalize);
+    const matches = items.filter(
+      (row, i) =>
+        (!topic || row.dataset.modules === topic) && words.every((w) => texts[i].includes(w)),
+    );
+    if (release) {
+      const versions = new Set(matches.map((row) => row.dataset.version).filter(Boolean));
+      for (const option of release.options)
+        option.hidden = option.disabled = Boolean(option.value && !versions.has(option.value));
+      if (!versions.has(release.value)) release.value = '';
+      release.hidden = versions.size < 2;
+    }
+    const visible = new Set(
+      matches.filter(
+        (row) =>
+          !row.dataset.version || !release?.value || row.dataset.version === release.value,
+      ),
+    );
+    for (const row of items) row.hidden = !visible.has(row);
+    let first = true;
+    for (const section of sections) {
+      const rows = show(section, false);
+      for (const row of rows) {
+        row.querySelector('details').open =
+          (first && doc.defaultView.matchMedia('(min-width: 48rem)').matches) ||
+          (active() && visible.size === 1);
+        first = false;
+      }
+    }
+    const steps = [...sections].filter((s) => !s.hidden);
+    for (const section of sections) {
+      section.classList.toggle('first', section === steps[0]);
+      section.classList.toggle('last', section === steps.at(-1));
+    }
+    if (gallery) {
+      const names = new Set([...visible].map((row) => row.dataset.screen));
+      for (const card of gallery.querySelectorAll('article'))
+        card.hidden = !names.has(card.dataset.screen);
+      gallery.hidden = !gallery.querySelector('article:not([hidden])');
+    }
+    jump.hidden = !visible.size;
+    reset.hidden = !active();
+    doc.querySelector('#result').textContent = !active()
+      ? ''
+      : visible.size
+        ? visible.size + ' von ' + items.length + ' Vorhaben'
+        : 'Keine passenden Vorhaben gefunden.';
+  }
+  function search() {
+    if (release) release.value = '';
+    update();
+  }
+  for (const section of sections) {
+    const more = section.querySelector('.more');
+    more.addEventListener('click', () => {
+      const expand = more.getAttribute('aria-expanded') !== 'true';
+      const hidden = section.querySelector('li.folded:not([hidden]) summary');
+      show(section, expand);
+      if (expand) hidden?.focus();
+      else more.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  for (const button of lookup.querySelectorAll('button'))
+    button.addEventListener('click', () => {
+      select.value = button.value;
+      search();
+    });
+  extra?.addEventListener('change', () => {
+    select.value = extra.value;
+    search();
+  });
+  select.addEventListener('change', search);
+  input.addEventListener('input', search);
+  release?.addEventListener('change', update);
+  reset.addEventListener('click', () => {
+    input.value = select.value = '';
+    search();
+    input.focus();
+  });
+  lookup.hidden = false;
+  bindScreens(doc);
+  update();
+}
+
+export function bind(document) {
+  if (document.body.classList.contains('roadmap')) bindRoadmap(document);
+  else bindArchive(document);
+  // Within Control, srcdoc's base URL points at the application, not this document.
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    link.addEventListener('click', (event) => {
+      const node = document.getElementById(link.getAttribute('href').slice(1));
+      if (node) {
+        event.preventDefault();
+        node.focus({ preventScroll: true });
+        node.scrollIntoView();
+      }
+    });
+  }
+}
+
+function bindArchive(document) {
   const filters = document.querySelector('.filters');
   const release = document.querySelector('#release');
   const released = document.querySelector('#neu-verfuegbar');
@@ -484,18 +1129,6 @@ dialog .art { max-width: 32rem; margin: auto }
         event.clientY > box.bottom
       )
         dialog.close();
-    });
-  }
-
-  // Within Control, srcdoc's base URL points at the application, not this document.
-  for (const link of document.querySelectorAll('a[href^="#"]')) {
-    link.addEventListener('click', (event) => {
-      const node = document.getElementById(link.getAttribute('href').slice(1));
-      if (node) {
-        event.preventDefault();
-        node.focus({ preventScroll: true });
-        node.scrollIntoView();
-      }
     });
   }
 }
