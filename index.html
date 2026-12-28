@@ -218,13 +218,16 @@ dialog .art { max-width: 32rem; margin: auto }
   <path fill="#174c47" d="m305 99 15-52 15 52h-12v15h-6V99zm35-12 11-40 12 40h-10v12h-5V87z"/>
 </svg>
 </div></div></div></header>
-<main class="wrap"><ul class="summary" aria-label="Stand der Planung"><li class="done" data-state="done"><strong>3</strong> fertig entwickelt</li><li class="next" data-state="next"><strong>5</strong> eingeplant</li></ul>
+<main class="wrap"><ul class="summary" aria-label="Stand der Planung"><li class="work" data-state="work"><strong>1</strong> in entwicklung</li><li class="done" data-state="done"><strong>3</strong> fertig entwickelt</li><li class="next" data-state="next"><strong>4</strong> eingeplant</li></ul>
 <div class="filters" role="group" aria-label="Nach Bereich filtern" hidden>
     <button type="button" value="" aria-pressed="true">Alle Bereiche</button><button type="button" value="Berechtigungen" aria-pressed="false">Berechtigungen</button><button type="button" value="Dokumente" aria-pressed="false">Dokumente</button><button type="button" value="Kommunikation" aria-pressed="false">Kommunikation</button><button type="button" value="Medien" aria-pressed="false">Medien</button><button type="button" value="Mein Konto" aria-pressed="false">Mein Konto</button>
     <select class="extra" aria-label="Weitere Bereiche"><option value="" disabled>Weitere Bereiche</option><option>Personen</option><option>Teams</option><option>Übersicht</option><option>Verwaltung</option></select>
     <select class="all" aria-label="Bereich auswählen"><option value="">Alle Bereiche</option><option>Berechtigungen</option><option>Dokumente</option><option>Kommunikation</option><option>Medien</option><option>Mein Konto</option><option>Personen</option><option>Teams</option><option>Übersicht</option><option>Verwaltung</option></select>
     </div><p id="result" class="sr" role="status"></p><div id="vorhaben" tabindex="-1"><section class="station" id="jetzt" tabindex="-1"><div class="intro"><h2>Jetzt</h2><p>Diese Funktionen entstehen gerade oder warten auf die Freigabe für Gemeinden.</p></div>
-    <div class="projects"><ul><li data-modules="Verwaltung" data-version="">
+    <div class="projects"><ul><li data-modules="Berechtigungen" data-version="">
+  <div class="meta"><span class="badge work">In Entwicklung</span><span>Berechtigungen</span>
+  </div>
+  <h3>Dateien bei Kontosperren und Teamarchivierung schützen</h3><p>Wenn ihr ein Konto sperrt oder ein Team archiviert, schützt ihr auch die zugehörigen Dateien vor unberechtigtem Zugriff.</p></li><li data-modules="Verwaltung" data-version="">
   <div class="meta"><span class="badge done">Fertig entwickelt</span><span>Verwaltung</span>
   <span class="date">Entwickelt am 28.12.2026</span></div>
   <h3>Module im Katalog kennenlernen</h3><p>Du siehst im Katalog, wofür ein Modul gedacht ist. Bei Bedarf kannst du weitere Details aufrufen.</p></li><li data-modules="Verwaltung" data-version="">
@@ -237,10 +240,7 @@ dialog .art { max-width: 32rem; margin: auto }
     <div class="projects"><ul><li data-modules="Medien" data-version="">
   <div class="meta"><span class="badge next">Eingeplant</span><span>Medien</span>
   </div>
-  <h3>Ausgewählte Dateien befristet teilen</h3><p>Du kannst ausgewählte Dateien für begrenzte Zeit zum Herunterladen ohne Anmeldung freigeben. Die Freigabe kannst du vorzeitig widerrufen.</p></li><li data-modules="Berechtigungen" data-version="">
-  <div class="meta"><span class="badge next">Eingeplant</span><span>Berechtigungen</span>
-  </div>
-  <h3>Dateien bei Kontosperren und Teamarchivierung schützen</h3><p>Wenn ihr ein Konto sperrt oder ein Team archiviert, schützt ihr auch die zugehörigen Dateien vor unberechtigtem Zugriff.</p></li><li data-modules="Dokumente" data-version="">
+  <h3>Ausgewählte Dateien befristet teilen</h3><p>Du kannst ausgewählte Dateien für begrenzte Zeit zum Herunterladen ohne Anmeldung freigeben. Die Freigabe kannst du vorzeitig widerrufen.</p></li><li data-modules="Dokumente" data-version="">
   <div class="meta"><span class="badge next">Eingeplant</span><span>Dokumente</span>
   </div>
   <h3>Die Suche in PDF-Dateien gezielt einschalten und nutzen</h3><p>Ihr legt für jeden Bereich oder Ordner fest, ob die PDF-Suche aktiv ist. So kannst du etwa einen Gemeindebrief anhand einer Textstelle und der Seitenzahl wiederfinden.</p></li><li data-modules="Medien" data-version="">
